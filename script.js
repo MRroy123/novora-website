@@ -1,5 +1,5 @@
 // עדכנו כאן את מספר ה-WhatsApp של העסק בפורמט בינלאומי ללא + או רווחים.
-const WHATSAPP_NUMBER = "972500000000"; // החליפו במספר האמיתי לפני פרסום.
+const WHATSAPP_NUMBER = "972532300628"; // החליפו במספר האמיתי לפני פרסום.
 
 const makeWhatsAppUrl = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

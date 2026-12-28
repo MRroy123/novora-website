@@ -1,11 +1,11 @@
 const WHATSAPP_NUMBER = "972532300628";
 
 document.addEventListener("DOMContentLoaded", () => {
-    // עדכון שנת זכויות יוצרים
+    // עדכון שנת זכויות יוצרים בתחתית האתר
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // תפריט נייד
+    // פתיחה וסגירה של תפריט הניווט בנייד
     const menuToggle = document.querySelector(".menu-toggle");
     const mainNav = document.getElementById("main-nav");
     if (menuToggle && mainNav) {
@@ -16,12 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // טיפול בטופס - עוצר רענון ושולח לווטסאפ
+    // טיפול בטופס יצירת הקשר ושליחה לווטסאפ
     const form = document.getElementById("lead-form");
     if (form) {
         form.addEventListener("submit", (e) => {
-            e.preventDefault(); // הפקודה שעוצרת את מחיקת השדות ורענון הדף!
-            
+            e.preventDefault();
             const formData = new FormData(form);
             const name = formData.get("name") || "";
             const business = formData.get("business") || "";
@@ -42,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // כפתורי ווטסאפ ישירים
+    // חיבור הקישורים הישירים לווטסאפ (כפתור צף וקישור טקסט)
     const directLinks = [
         document.getElementById("direct-whatsapp"),
         document.getElementById("floating-whatsapp")
@@ -58,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // כפתורי חבילות
+    // הכנסת שם החבילה אוטומטית לטופס כשלוחצים על כפתור במחירון
     const packageButtons = document.querySelectorAll("[data-package]");
     packageButtons.forEach(btn => {
         btn.addEventListener("click", (e) => {

@@ -1,56 +1,71 @@
-// עדכנו כאן את מספר ה-WhatsApp של העסק בפורמט בינלאומי ללא + או רווחים.
-const WHATSAPP_NUMBER = "972500000000"; // החליפו במספר האמיתי לפני פרסום.
+const WHATSAPP_NUMBER = "972532300628";
 
-const makeWhatsAppUrl = (message) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+document.addEventListener("DOMContentLoaded", () => {
+    // עדכון שנת זכויות יוצרים בתחתית האתר
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
+    // פתיחה וסגירה של תפריט הניווט בנייד
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", () => {
+            const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", !expanded);
+            mainNav.classList.toggle("open");
+        });
+    }
 
-menuButton?.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "סגירת תפריט" : "פתיחת תפריט");
+    // טיפול בטופס יצירת הקשר ושליחה לווטסאפ
+    const form = document.getElementById("lead-form");
+    if (form) {
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const name = formData.get("name") || "";
+            const business = formData.get("business") || "";
+            const phone = formData.get("phone") || "";
+            const type = formData.get("type") || "";
+            const message = formData.get("message") || "";
+
+            let text = `היי NOVORA, הגעתי דרך האתר!\n\n`;
+            text += `שם: ${name}\n`;
+            if (business) text += `עסק: ${business}\n`;
+            text += `טלפון: ${phone}\n`;
+            if (type) text += `סוג עסק: ${type}\n`;
+            if (message) text += `הודעה: ${message}\n`;
+
+            const encodedText = encodeURIComponent(text);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+            window.open(whatsappUrl, "_blank");
+        });
+    }
+
+    // חיבור הקישורים הישירים לווטסאפ (כפתור צף וקישור טקסט)
+    const directLinks = [
+        document.getElementById("direct-whatsapp"),
+        document.getElementById("floating-whatsapp")
+    ];
+
+    directLinks.forEach(link => {
+        if (link) {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const text = encodeURIComponent("היי NOVORA, אשמח לפרטים לגבי בניית אתר!");
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+            });
+        }
+    });
+
+    // הכנסת שם החבילה אוטומטית לטופס כשלוחצים על כפתור במחירון
+    const packageButtons = document.querySelectorAll("[data-package]");
+    packageButtons.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const packageName = btn.getAttribute("data-package");
+            const messageBox = document.querySelector('textarea[name="message"]');
+            if (messageBox) {
+                messageBox.value = `אשמח לקבל פרטים על חבילת ${packageName}`;
+            }
+        });
+    });
 });
-
-nav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuButton?.setAttribute("aria-expanded", "false");
-  });
-});
-
-document.querySelectorAll("[data-package]").forEach((link) => {
-  link.addEventListener("click", () => {
-    const select = document.querySelector('select[name="package"]');
-    if (select) select.value = link.dataset.package;
-  });
-});
-
-const form = document.querySelector("#lead-form");
-form?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-
-  const data = new FormData(form);
-  const message = [
-    "שלום NOVORA, אשמח לקבל הצעת מחיר לאתר.",
-    `שם: ${data.get("name")}`,
-    `עסק: ${data.get("business") || "לא צוין"}`,
-    `טלפון: ${data.get("phone")}`,
-    `סוג העסק: ${data.get("type") || "לא צוין"}`,
-    `פרטים: ${data.get("message") || "אשמח לשוחח"}`
-  ].join("\n");
-
-  const status = document.querySelector("#form-status");
-  status.textContent = "פותחים WhatsApp עם הפרטים שמילאתם...";
-  window.open(makeWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-});
-
-const directMessage = "שלום NOVORA, אשמח לשמוע פרטים על בניית אתר לעסק שלי.";
-["#direct-whatsapp", "#floating-whatsapp"].forEach((selector) => {
-  const link = document.querySelector(selector);
-  if (link) link.href = makeWhatsAppUrl(directMessage);
-});
-
-document.querySelector("#year").textContent = new Date().getFullYear();

@@ -10,6 +10,43 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- סגנונות מותאמים אישית לתוספות החדשות -->
+  <style>
+    .wa-bubble-popup {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      background: #ffffff;
+      color: #101b2a;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeInOut 4s infinite alternate;
+    }
+    .wa-bubble-popup::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 24px;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      transform: rotate(45deg);
+    }
+    @keyframes fadeInOut {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+    @media (max-width: 768px) {
+      .wa-bubble-popup { display: none; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">דלג לתוכן</a>
@@ -26,7 +63,6 @@
       </nav>
     </div>
   </header>
-  
 
   <main id="main">
     <section class="hero">
@@ -84,6 +120,33 @@
       </div>
     </section>
 
+    <!-- אזור למה לבחור בנו (חדש להעלאת אמינות) -->
+    <section class="section why-us-section" style="background-color: #f1f5f9; padding: 50px 0;">
+      <div class="container">
+        <div class="section-heading" style="text-align: center; max-width: 700px; margin: 0 auto 40px auto;">
+          <span class="eyebrow dark" style="display: inline-block; margin-bottom: 10px;"><i></i> היתרונות שלנו</span>
+          <h2 style="font-size: 2rem; color: #101b2a;">למה בעלי עסקים<br><em>בוחרים ב-NOVORA?</em></h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+          <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <div style="font-size: 1.5rem; margin-bottom: 10px;">⚡</div>
+            <h3 style="font-size: 1.1rem; color: #101b2a; margin-bottom: 8px;">אספקה מהירה</h3>
+            <p style="color: #475569; font-size: 0.95rem;">האתר באוויר תוך ימים ספורים מרגע מסירת החומרים, בלי עיכובים מיותרים.</p>
+          </div>
+          <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <div style="font-size: 1.5rem; margin-bottom: 10px;">🎯</div>
+            <h3 style="font-size: 1.1rem; color: #101b2a; margin-bottom: 8px;">בלי כאב ראש</h3>
+            <p style="color: #475569; font-size: 0.95rem;">אנ עושים בשבילך את כל העבודה הטכנית מאפס ועד שהאתר מושלם.</p>
+          </div>
+          <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <div style="font-size: 1.5rem; margin-bottom: 10px;">🤝</div>
+            <h3 style="font-size: 1.1rem; color: #101b2a; margin-bottom: 8px;">ליווי אישי</h3>
+            <p style="color: #475569; font-size: 0.95rem;">זמינות מלאה בוואטסאפ לכל שאלה, שינוי או התייעצות גם אחרי שהאתר באוויר.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="work" class="section work-section">
       <div class="container">
         <div class="section-heading">
@@ -93,7 +156,7 @@
         <div class="portfolio-grid">
           <a class="portfolio-card portfolio-large" href="electrician-demo.html">
             <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80" alt="הדגמת אתר לעסק שירותי חשמל" loading="lazy">
-            <span class="portfolio-tag">הדגמה · בעלי מקצוע</span><div class="portfolio-caption"><div><h3>חשמל פלוס</h3><p>אתר שירות לחשמלאי</p></div><b>↗</b></div>
+            <span class="portfolio-tag">הדגמה · בעלי מקצוע</span><div class="portfolio-caption"><div><h3>חשמל פלוס</h3><p>אתר שירות לחשמלאי (עבודה חיה)</p></div><b>↗</b></div>
           </a>
           <a class="portfolio-card" href="#contact">
             <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=80" alt="השראה לעיצוב אתר לחברת ייעוץ" loading="lazy">
@@ -207,6 +270,12 @@
   </main>
 
   <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="#"><span class="brand-mark">N</span><span>NOVORA<span class="brand-dot">.</span><small>DIGITAL STUDIO</small></span></a><p>אתרים נגישים לעסקים שרוצים להתקדם.</p><span>© <span id="year"></span> NOVORA Digital</span></div></footer>
+  
+  <!-- בועת הודעה קופצת ליד כפתור הווטסאפ הצף -->
+  <div class="wa-bubble-popup">
+    <span>💬 רוצים אתר חדש? בואו נדבר!</span>
+  </div>
+
   <a class="floating-wa" id="floating-whatsapp" href="#" aria-label="יצירת קשר ב-WhatsApp">◔</a>
 <script src="script.js"></script>
 </body>
